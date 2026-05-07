@@ -17,9 +17,12 @@ REPO_ROOT="$(cd "$(dirname "$0")" && pwd)"
 cd "$REPO_ROOT"
 
 CORPUS="concept_lm/artifacts/corpus.txt"
+HF_DATASET="${HF_DATASET:-tinystories}"     # tinystories | tiny_textbooks | cosmopedia | simple_wiki
+HF_MAX_TOKENS="${HF_MAX_TOKENS:-200000000}" # 200M tokens default
+
 if [ ! -f "$CORPUS" ]; then
-  echo "[run_all] ERROR: $CORPUS not found. Upload your textbook corpus first."
-  exit 1
+  echo "[run_all] no $CORPUS -> downloading $HF_DATASET (~5-15 min)"
+  python -m concept_lm.scripts.00_prepare_corpus --dataset "$HF_DATASET" --max-tokens "$HF_MAX_TOKENS"
 fi
 echo "[run_all] corpus: $CORPUS  ($(wc -l < "$CORPUS") lines, $(du -h "$CORPUS" | cut -f1))"
 

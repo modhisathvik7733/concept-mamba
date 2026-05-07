@@ -33,7 +33,7 @@ Arm B must beat **both** Arm A and Arm C for the operator-semantics claim to hol
 
 - One CUDA GPU with ≥ 12 GB VRAM (RTX 4090 24 GB recommended)
 - Ubuntu 22.04, CUDA 12.1+, Python 3.10+
-- A plain-text English corpus (≥ 5 M words) at `concept_lm/artifacts/corpus.txt`
+- A plain-text English corpus at `concept_lm/artifacts/corpus.txt` — auto-downloaded from Hugging Face (TinyStories) if not present
 
 ## End-to-end on a fresh GPU box
 
@@ -41,11 +41,11 @@ Arm B must beat **both** Arm A and Arm C for the operator-semantics claim to hol
 git clone https://github.com/modhisathvik7733/concept-mamba
 cd concept-mamba
 bash setup_gpu.sh                     # installs torch, mamba-ssm, SelfLearnAI
+bash run_all.sh                       # auto-downloads TinyStories, then runs everything
 
-# Upload your textbook corpus to:
-#   concept_lm/artifacts/corpus.txt
-
-bash run_all.sh                       # operators + 3 arms + eval (~10 hr on RTX 4090)
+# Override the corpus source if you want:
+#   HF_DATASET=tiny_textbooks bash run_all.sh
+#   HF_DATASET=cosmopedia HF_MAX_TOKENS=100000000 bash run_all.sh
 ```
 
 Eval summary lands at `concept_lm/artifacts/runs/eval_summary.json`.
