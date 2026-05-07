@@ -1,0 +1,20 @@
+# Whitelist: ignore everything by default, only push our research code.
+# Mamba SSM is a third-party dep installed via `pip install mamba-ssm` on the GPU.
+*
+
+# Whitelist research code + repo metadata.
+!.gitignore
+!README.md
+!requirements.txt
+!setup_gpu.sh
+!run_all.sh
+!concept_lm/
+!concept_lm/**
+
+# Within concept_lm/, exclude artifacts (large binaries, checkpoints, generated data).
+concept_lm/artifacts/**
+!concept_lm/artifacts/.gitkeep
+concept_lm/**/__pycache__/
+concept_lm/**/*.pyc
+concept_lm/**/*.pt
+concept_lm/**/*.bin

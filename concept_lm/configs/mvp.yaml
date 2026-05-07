@@ -1,0 +1,55 @@
+# MVP hyperparameters. See concept_lm/config.py for all available fields.
+# Any field listed here overrides the dataclass default; everything else falls back.
+
+# ---- Model ----
+d_model: 512
+n_layer: 8
+vocab_size: 8192
+ssm_layer: Mamba2
+tie_embeddings: true
+bridge_kind: linear
+
+# ---- Operator space ----
+operator_dim: 768
+gte_model_name: thenlper/gte-base
+
+# ---- Concepts ----
+concepts:
+  - plurality
+  - past_tense
+  - comparative
+  - opposite
+  - agentive
+  - superlative
+operators_dir: concept_lm/artifacts/operators
+selflearnai_root: ~/SelfLearnAI
+
+# ---- Data ----
+corpus_path: concept_lm/artifacts/corpus.txt
+tokenizer_path: concept_lm/artifacts/tokenizer.json
+seq_len: 1024
+max_subwords_per_word: 2
+
+# ---- Training ----
+seed: 0
+batch_size: 32
+lr: 3.0e-4
+weight_decay: 0.1
+warmup_steps: 200
+total_steps: 3000
+grad_clip: 1.0
+
+# ---- Aux loss ----
+aux_concept_batch: 64
+aux_lambda_max: 0.1
+aux_warmup_steps: 500
+aux_ramp_steps: 1000
+
+# ---- Logging / eval ----
+eval_every: 500
+log_every: 50
+ckpt_every: 500
+
+# ---- Operator training (01_reproduce_operators.py) ----
+op_train_epochs: 1500
+op_train_lr: 1.0e-3
